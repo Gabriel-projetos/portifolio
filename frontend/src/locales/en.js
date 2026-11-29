@@ -39,4 +39,9 @@ export default{
           uxTitulo: "Minimalist, Usable Interfaces",
           uxTexto: "This portfolio is my largest UX/UI project: I designed and built the entire interface, from visual hierarchy to code. I prioritized clarity and direct navigation, with a lean color palette, a single typeface, light and dark modes, a bilingual version, and a sticky glass-effect header that keeps the menu always within reach. Framer Motion animations reinforce interaction feedback without competing with the content. Beyond it, I have contributed to other interface projects, working on prototyping / front-end implementation",
      },
+
+     sobre:{
+          titulo: "About Me",
+          hero: "Born in São Paulo and based in Apucarana, I'm a Computer Engineering student at UTFPR-AP. My path in technology started with a love for math and computers, and I matured by realizing that working with them goes beyond passion: it means turning that knowledge into something that solves problems and creates value for someone.",
+     },
 }

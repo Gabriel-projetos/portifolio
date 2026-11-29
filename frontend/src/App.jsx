@@ -4,10 +4,11 @@ import { LanguageProvider } from './context/LanguageContext'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
 // == Imports Paginas ==========
-import Home from './pages/home/home'
-import Contato from './pages/contato/contato';
-import Interno from './pages/interno/interno';
-import Trabalhos from './pages/trabalheComigo/trabalheComigo';
+import Home               from './pages/home/home'
+import Contato            from './pages/contato/contato';
+import Interno            from './pages/interno/interno';
+import Trabalhos          from './pages/trabalheComigo/trabalheComigo';
+import Sobre              from './pages/sobre/sobre';
 
 import Auth from './pages/auth/auth';
 import ProtectedRoute from './components/protectedRoute';
@@ -18,7 +19,7 @@ function MainLayout() {
 
   // Defina aqui quais rotas NÃO devem ter a borda e o comportamento de "caixinha"
   const isLandingPage = location.pathname === '/' || 
-                        location.pathname === '/quem-sou-eu';
+                        location.pathname === '/sobre';
 
   return (
     <main className={isLandingPage ? 'landing-page' : ''}>
@@ -27,8 +28,9 @@ function MainLayout() {
           <Route path='/' element={<Trabalhos/>}/>
           <Route path='/menu' element={<Home/>}/>
           <Route path='/auth' element={<Auth/>}/>
+          <Route path='/sobre' element={<Sobre/>}/>
           <Route path='/contato' element={<Contato/>}/>
-          
+
           {/* --- Rotas Protegidas */}
           <Route element={<ProtectedRoute />}>
             <Route path="/admin" element={<Interno/>} />

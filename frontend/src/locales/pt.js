@@ -39,6 +39,13 @@ export default{
           uxTexto: "Este portfólio é o meu maior projeto de UX/UI: projetei e implementei toda a interface, da hierarquia visual ao código. Priorizei clareza e navegação direta, com uma paleta enxuta, tipografia única, modo claro e escuro, versão bilíngue e um header fixo com efeito de vidro que mantém o menu sempre acessível. As animações com Framer Motion reforçam o feedback das interações sem competir com o conteúdo. Além dele, participei de outros projetos de interface, contribuindo com prototipagem / implementação do front-end."
      },
 
+     sobre:{
+          titulo: "Sobre Mim",
+          hero: "Natural de São Paulo e baseado em Apucarana, sou estudante de Engenharia da Computação na UTFPR-AP. Minha trajetória na tecnologia nasce do gosto pela matemática e pelos computadores, e meu amadurecimento veio ao entender que trabalhar com eles vai além do amor pela área: é transformar esse conhecimento em algo que resolve problemas e gera valor para alguém.",
+          row1Titulo: "Eu e as músicas",
+          row1Text: "As músicas fizeram boa parte do meu entendimento de quem eu sou. Adam, na série Dark, diz que o ser humano tem três vidas, e a primeira acaba quando perde a ingenuidade. Eu diria que perdi a minha quando comecei a prestar atenção nas letras que estava escutando. Cresci ouvindo MPB e rock, mas foi o rap e o hiphop que me mostrou como o mundo funciona.",
+     },
+
      auth: {
           titulo: "Login"
      }

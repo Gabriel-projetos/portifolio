@@ -6,6 +6,7 @@
      flex-direction:          column;
      position:                relative;
      z-index:                 1; 
+     margin-top:              55px;
 }
 
 .abstract-wave-bg {

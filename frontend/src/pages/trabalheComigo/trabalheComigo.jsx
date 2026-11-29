@@ -28,7 +28,6 @@ export default function Trabalhos(){
           {/* Container principal da página */}
           <div className="trabalhos-container">
                
-               {/* Header flutuante/sticky visível durante todo o scroll */}
                <Header titulo={t.trabalhos.titulo} links={['menu', 'sobre', 'projetos']}/>
 
                <div className="header-hero-wrapper">
@@ -158,9 +157,9 @@ export default function Trabalhos(){
                          <a href="/">
                               Gabriel Motta Rossetto</a>
                          <a href="/contato" className='subtitulo'>
-                              {t.home.btn1}</a>
+                              {t.header.contato}</a>
                          <a href="/sobre" className='subtitulo'>
-                              {t.home.btn2}</a>
+                              {t.header.sobre}</a>
                     </div>
 
                     <div className="social-media">

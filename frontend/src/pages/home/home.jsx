@@ -79,7 +79,7 @@ export default function Home(){
                     </motion.button>
 
                     {/* Botão Sobre Mim */}
-                    <motion.button className="btn-pages"
+                    <motion.button className="btn-pages" onClick={() => navigate('/sobre')}
                                    variants={botaoVariants}
                                    custom={2.3}
                                    initial="hidden"
