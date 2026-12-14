@@ -7,14 +7,24 @@ export default{
           contato: "Contato",
           trabalheComigo: "Trabalhe comigo",
      },
+
      home: {
           titulo: "Gabriel Motta Rossetto",
           subtitulo: "Desenvolvedor FullStack | Cientista de Dados",
      },
 
+     form: {
+          placenome: "Nome",
+          placeemail: "email@empresa.com",
+          placemensagem: "Conte sobre o projeto ou a oportunidade e como posso ajudar",
+     },
+
      contato: {
           titulo: "Contato",
-          botao: "Contato"
+          botao: "Contato",
+          tituloForm: "Formulario de Email",
+          enviar: "Enviar email",
+          curriculo: "Curriculo"
      },
 
      trabalhos: {
@@ -42,8 +52,35 @@ export default{
      sobre:{
           titulo: "Sobre Mim",
           hero: "Natural de São Paulo e baseado em Apucarana, sou estudante de Engenharia da Computação na UTFPR-AP. Minha trajetória na tecnologia nasce do gosto pela matemática e pelos computadores, e meu amadurecimento veio ao entender que trabalhar com eles vai além do amor pela área: é transformar esse conhecimento em algo que resolve problemas e gera valor para alguém.",
+          
+          /* ===== Rows ===== */
+          /* Row 1 */
           row1Titulo: "Eu e as músicas",
           row1Text: "As músicas fizeram boa parte do meu entendimento de quem eu sou. Adam, na série Dark, diz que o ser humano tem três vidas, e a primeira acaba quando perde a ingenuidade. Eu diria que perdi a minha quando comecei a prestar atenção nas letras que estava escutando. Cresci ouvindo MPB e rock, mas foi o rap e o hiphop que me mostrou como o mundo funciona.",
+  
+          /* Row 2 */
+          row2Titulo: "Os números e o mercado",
+          row2Text: "Desde pequeno gosto de matemática, em boa parte por influência do meu pai. Foi por esse caminho que cheguei ao mercado financeiro e à bolsa de valores, um interesse que me acompanha desde cedo e que mudou junto com meus valores. Hoje, o que mais me move é poder, um dia, viver sem preocupações com minha família, e é nisso que está o foco do meu interesse pela bolsa. Já os números e a matemática encontraram um novo lugar na computação.",
+
+          /* Row 3 */
+          row3Titulo: "Videogames e computação",
+          row3Text: "Os videogames foram o que despertou meu interesse por computação. Eu os via como um lugar para me divertir e, depois, para entender como as coisas funcionavam por dentro. Hoje, como profissional, vejo a computação também como um produto: algo que resolve um problema para alguém e tem valor por isso. Essa visão mudou a forma como eu construo, porque me faz pensar em quem vai usar antes de pensar no que eu quero criar.",
+
+          /* Parte dos Hoobies */
+          hobbiesTitulo: "Fora do computador",
+
+          hobby1Titulo: "Livros",
+          hobby1Texto:  "Leio para entender melhor as pessoas e o mundo. [Cite um livro ou gênero que te marcou.]",
+
+          hobby2Titulo: "Vinhos e mixologia",
+          hobby2Texto:  "Gosto de entender o que existe por trás de um sabor: a técnica, a origem e o equilíbrio de cada ingrediente.",
+
+          hobby3Titulo: "Restaurantes e viagens",
+          hobby3Texto:  "Conhecer um lugar passa por provar o que ele tem de próprio. Boa parte do que viajo é guiada pela comida.",
+
+          hobby4Titulo: "Corrida e academia",
+          hobby4Texto:  "O treino é o meu espaço de disciplina e de desligar a cabeça. [Ajuste: distância que corre, objetivo etc.]",
+     
      },
 
      auth: {

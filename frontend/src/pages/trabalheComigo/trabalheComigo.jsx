@@ -31,7 +31,6 @@ export default function Trabalhos(){
                <Header titulo={t.trabalhos.titulo} links={['menu', 'sobre', 'projetos']}/>
 
                <div className="header-hero-wrapper">
-
                     <div className="hero">
                          <div className="hero-left">
                               <h1>{t.trabalhos.tituloHero}</h1>

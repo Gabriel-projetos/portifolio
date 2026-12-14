@@ -6,7 +6,6 @@ function criarPerlin() {
      const p = new Uint8Array(512)
      const base = Array.from({ length: 256 }, (_, i) => i)
 
-     // embaralha a tabela de permutação
      for (let i = 255; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1))
           ;[base[i], base[j]] = [base[j], base[i]]
@@ -44,13 +43,23 @@ function criarPerlin() {
      }
 }
 
+/* Marching squares: arestas de cada célula (0 topo, 1 direita, 2 base, 3 esquerda)
+   e quais pares de arestas são ligados por um segmento, para cada um dos 16 casos */
+const SEGMENTOS = [
+     [], [[3, 2]], [[2, 1]], [[3, 1]],
+     [[0, 1]], [[0, 3], [2, 1]], [[0, 2]], [[0, 3]],
+     [[0, 3]], [[0, 2]], [[0, 1], [2, 3]], [[0, 1]],
+     [[3, 1]], [[1, 2]], [[3, 2]], [],
+]
+
 export default function PerlinFundo({
-     quantidade = 450,     // número de partículas
-     escala     = 0.0022,  // menor = curvas mais largas e suaves
-     velocidade = 1.4,     // pixels por frame
-     tempo      = 0.0006,  // velocidade com que o campo muda
-     opacidade  = 0.22,    // opacidade máxima do traço (na ponta mais nova)
-     rastro     = 40,      // quantas posições cada partícula lembra (tamanho do rastro)
+     tamanhoCelula = 12,       // menor = linhas mais suaves, porém mais pesado
+     escala        = 0.0012,   // menor = curvas mais largas e calmas
+     tempo         = 0.001,   // velocidade com que o relevo muda (bem lento)
+     espacamento   = 0.07,     // distância entre curvas (maior = menos curvas)
+     douradas      = [3, -5],  // índices das curvas que serão douradas
+     opacidade     = 0.16,     // opacidade das curvas comuns
+     fps           = 20,       // limite de quadros por segundo
 }) {
      const canvasRef = useRef(null)
 
@@ -59,29 +68,24 @@ export default function PerlinFundo({
           const ctx = canvas.getContext('2d')
           const noise = criarPerlin()
           const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const cs = tamanhoCelula
+          const intervalo = 1000 / fps
 
           let largura = 0
           let altura = 0
-          let particulas = []
+          let cols = 0
+          let linhas = 0
+          let campo = new Float32Array(0)
           let t = 0
           let frameId = null
+          let ultimo = 0
           let corTraco = '#ffffff'
+          let corOuro = '#ffc300'
 
-          // o fundo vem do CSS; o JS só precisa da cor do traço
           const lerCores = () => {
                const css = getComputedStyle(document.documentElement)
                corTraco = css.getPropertyValue('--cor-texto').trim() || corTraco
-          }
-
-          const novaParticula = () => {
-               const x = Math.random() * largura
-               const y = Math.random() * altura
-               return {
-                    x,
-                    y,
-                    vida: 150 + Math.random() * 350,
-                    historico: [{ x, y }],
-               }
+               corOuro  = css.getPropertyValue('--cor-destaque').trim() || corOuro
           }
 
           const redimensionar = () => {
@@ -91,84 +95,139 @@ export default function PerlinFundo({
                canvas.width = largura * dpr
                canvas.height = altura * dpr
                ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-               particulas = Array.from({ length: quantidade }, novaParticula)
+
+               cols = Math.ceil(largura / cs) + 1
+               linhas = Math.ceil(altura / cs) + 1
+               campo = new Float32Array((cols + 1) * (linhas + 1))
                lerCores()
           }
 
-          const passo = () => {
-               // limpa o canvas INTEIRO a cada frame: nada acumula entre frames
-               ctx.clearRect(0, 0, largura, altura)
+          // campo de altura: 3 oitavas de noise (fbm) normalizadas
+          const calcularCampo = () => {
+               const w = cols + 1
+               for (let j = 0; j <= linhas; j++) {
+                    for (let i = 0; i <= cols; i++) {
+                         const x = i * cs * escala
+                         const y = j * cs * escala
+                         campo[j * w + i] =
+                              (noise(x, y, t) +
+                               0.5  * noise(x * 2, y * 2, t * 1.5) +
+                               0.25 * noise(x * 4, y * 4, t * 2)) / 1.75
+                    }
+               }
+          }
 
-               ctx.strokeStyle = corTraco
+          // ponto de cruzamento de um nível em uma aresta, com interpolação linear
+          const ponto = (aresta, x0, y0, a, b, c, d, nivel) => {
+               switch (aresta) {
+                    case 0:  return [x0 + ((nivel - a) / (b - a)) * cs, y0]
+                    case 1:  return [x0 + cs, y0 + ((nivel - b) / (c - b)) * cs]
+                    case 2:  return [x0 + ((nivel - d) / (c - d)) * cs, y0 + cs]
+                    default: return [x0, y0 + ((nivel - a) / (d - a)) * cs]
+               }
+          }
+
+          const desenhar = () => {
+               ctx.clearRect(0, 0, largura, altura)
+               calcularCampo()
+
+               const w = cols + 1
+               const comuns = new Path2D()
+               const principais = new Path2D()
+               const ouro = new Path2D()
+
+               for (let j = 0; j < linhas; j++) {
+                    for (let i = 0; i < cols; i++) {
+                         const a = campo[j * w + i]            // topo-esquerda
+                         const b = campo[j * w + i + 1]        // topo-direita
+                         const c = campo[(j + 1) * w + i + 1]  // base-direita
+                         const d = campo[(j + 1) * w + i]      // base-esquerda
+
+                         const min = Math.min(a, b, c, d)
+                         const max = Math.max(a, b, c, d)
+                         const kMin = Math.ceil(min / espacamento)
+                         const kMax = Math.floor(max / espacamento)
+                         if (kMin > kMax) continue
+
+                         const x0 = i * cs
+                         const y0 = j * cs
+
+                         for (let k = kMin; k <= kMax; k++) {
+                              const nivel = k * espacamento
+                              const caso =
+                                   (a > nivel ? 8 : 0) | (b > nivel ? 4 : 0) |
+                                   (c > nivel ? 2 : 0) | (d > nivel ? 1 : 0)
+
+                              const alvo = douradas.includes(k)
+                                   ? ouro
+                                   : (((k % 4) + 4) % 4 === 0 ? principais : comuns)
+
+                              for (const [e1, e2] of SEGMENTOS[caso]) {
+                                   const [x1, y1] = ponto(e1, x0, y0, a, b, c, d, nivel)
+                                   const [x2, y2] = ponto(e2, x0, y0, a, b, c, d, nivel)
+                                   alvo.moveTo(x1, y1)
+                                   alvo.lineTo(x2, y2)
+                              }
+                         }
+                    }
+               }
+
                ctx.lineWidth = 1
                ctx.lineCap = 'round'
 
-               for (const p of particulas) {
-                    // move a partícula seguindo o ângulo dado pelo noise
-                    const angulo = noise(p.x * escala, p.y * escala, t) * Math.PI * 4
-                    p.x += Math.cos(angulo) * velocidade
-                    p.y += Math.sin(angulo) * velocidade
-                    p.vida -= 1
+               ctx.strokeStyle = corTraco
+               ctx.globalAlpha = opacidade
+               ctx.stroke(comuns)
 
-                    p.historico.push({ x: p.x, y: p.y })
-                    if (p.historico.length > rastro) p.historico.shift()
+               ctx.globalAlpha = opacidade * 1.8
+               ctx.stroke(principais)
 
-                    // desenha o rastro em 4 faixas: do mais antigo (fraco) ao mais novo (forte)
-                    const h = p.historico
-                    const faixas = 4
-                    const tam = Math.max(1, Math.floor((h.length - 1) / faixas))
-
-                    for (let f = 0; f < faixas; f++) {
-                         const inicio = f * tam
-                         const fim = f === faixas - 1 ? h.length - 1 : (f + 1) * tam
-                         if (inicio >= h.length - 1) break
-
-                         ctx.globalAlpha = opacidade * ((f + 1) / faixas)
-                         ctx.beginPath()
-                         ctx.moveTo(h[inicio].x, h[inicio].y)
-                         for (let i = inicio + 1; i <= fim; i++) {
-                              ctx.lineTo(h[i].x, h[i].y)
-                         }
-                         ctx.stroke()
-                    }
-
-                    const saiu = p.x < 0 || p.x > largura || p.y < 0 || p.y > altura
-                    if (saiu || p.vida <= 0) Object.assign(p, novaParticula())
-               }
+               ctx.strokeStyle = corOuro
+               ctx.globalAlpha = 0.7
+               ctx.lineWidth = 1.4
+               ctx.stroke(ouro)
 
                ctx.globalAlpha = 1
-               t += tempo
           }
 
-          const animar = () => {
-               passo()
+          // loop limitado a `fps` quadros por segundo
+          const animar = (agora) => {
                frameId = requestAnimationFrame(animar)
+               if (agora - ultimo < intervalo) return
+               ultimo = agora
+               desenhar()
+               t += tempo * (intervalo / 16.67) // mantém a velocidade independente do fps
           }
 
           redimensionar()
 
           if (reduzirMovimento) {
-               // quem prefere menos movimento recebe uma imagem estática
-               for (let i = 0; i < rastro * 3; i++) passo()
+               desenhar() // imagem estática para quem prefere menos movimento
           } else {
                frameId = requestAnimationFrame(animar)
           }
 
-          // troca de tema: relê a cor do traço
-          const observador = new MutationObserver(lerCores)
+          const observador = new MutationObserver(() => {
+               lerCores()
+               if (reduzirMovimento) desenhar()
+          })
           observador.observe(document.documentElement, {
                attributes: true,
                attributeFilter: ['class'],
           })
 
-          window.addEventListener('resize', redimensionar)
+          const aoRedimensionar = () => {
+               redimensionar()
+               if (reduzirMovimento) desenhar()
+          }
+          window.addEventListener('resize', aoRedimensionar)
 
           return () => {
                cancelAnimationFrame(frameId)
                observador.disconnect()
-               window.removeEventListener('resize', redimensionar)
+               window.removeEventListener('resize', aoRedimensionar)
           }
-     }, [quantidade, escala, velocidade, tempo, opacidade, rastro])
+     }, [tamanhoCelula, escala, tempo, espacamento, douradas, opacidade, fps])
 
      return <canvas ref={canvasRef} className="perlin-fundo" aria-hidden="true" />
 }

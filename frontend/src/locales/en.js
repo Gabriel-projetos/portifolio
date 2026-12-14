@@ -12,9 +12,18 @@ export default{
           subtitulo: "FullStack Developer | Data Scient",
      },
 
+     form: {
+          placenome: "Name",
+          placeemail: "email@company.com",
+          placemensagem: "Tell me about your project or opportunity and how I can help",
+     },
+
      contato: {
           titulo: "Hire Me",
-          botao: "Contact"
+          botao: "Contact",
+          tituloForm: "Email Form",
+          enviar: "Send email",
+          curriculo: "Resume"
      },
 
      trabalhos: {

@@ -96,7 +96,7 @@ export default function Home(){
                               transition={{ duration: 0.3, ease: "easeInOut" }}/>                    
                     </motion.button>
 
-                    {/* Botão Meus Trabalhos */}
+                    {/* Botão Trabalhe Comigo */}
                     <motion.button className="btn-pages"  onClick={() => navigate('/')}
                                    variants={botaoVariants}
                                    custom={2.6}

@@ -1,10 +1,13 @@
-import { useState } from 'react';
 import './formulario.css'
+import { useState }                     from 'react';
+
+import { useLanguage }                  from '../../context/LanguageContext';
 
 // --- Axios -------------------------
 import axios from "axios";
 
 export default function Form({texto}){
+     const {t} = useLanguage()
      const [enviando, setEnviando] = useState(false)
      const [status, setStatus] = useState(null)
      const [dados, setDados] = useState({
@@ -43,14 +46,14 @@ export default function Form({texto}){
      return(
           <form className="container-forms" onSubmit={handleSubmit}>
                <input type="text" name='nome' value={dados.nome} onChange={handleChange}
-                      placeholder='Nome'/>
+                      placeholder={t.form.placenome}/>
                <input type="email" name='email' value={dados.email} onChange={handleChange}
-                      placeholder='email@empresa.com' required/>
+                      placeholder={t.form.placeemail} required/>
                <textarea className='mensagem'
                          name='mensagem' 
                          value={dados.mensagem} 
                          onChange={handleChange}
-                         placeholder='Descreva com o máximo de detalhes possível o seu projeto para melhor análise' 
+                         placeholder={t.form.placemensagem} 
                          required
                />
                
