@@ -1,16 +1,15 @@
-from pydantic       import BaseModel         # type: ignore
-from typing         import Optional
+from pydantic import BaseModel, ConfigDict
 
-class ProjetosSchema(BaseModel):     
-     nome: str
-     TecID: int
-     Imagem: str
-     ano: int
-     categorias: str
-     desc: str
+class ProjetoOut(BaseModel):
+    id: int
+    nome: str
+    TecID: int | None = None
+    Image: str | None = None
+    ano: int | None = None
+    categorias: str | None = None
+    desc: str | None = None
 
-     class Config:
-          from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 class LoginSchema(BaseModel):
-     senha: str
+    senha: str

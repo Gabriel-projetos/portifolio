@@ -56,7 +56,7 @@ export default{
           /* ===== Rows ===== */
           /* Row 1 */
           row1Titulo: "Eu e as músicas",
-          row1Text: "As músicas fizeram boa parte do meu entendimento de quem eu sou. Adam, na série Dark, diz que o ser humano tem três vidas, e a primeira acaba quando perde a ingenuidade. Eu diria que perdi a minha quando comecei a prestar atenção nas letras que estava escutando. Cresci ouvindo MPB e rock, mas foi o rap e o hiphop que me mostrou como o mundo funciona.",
+          row1Text: "As músicas fizeram boa parte do meu entendimento de quem eu sou. Adam, na série Dark, diz que o ser humano tem três vidas, e a primeira acaba quando perde a ingenuidade. Eu diria que perdi a minha quando comecei a prestar atenção nas letras que estava escutando. Cresci ouvindo MPB e rock, mas foi o rap e o hiphop que me mostrou como o mundo funciona. Por isso, eu te convido a escutar algumas músicas que me representam, apertando o botão de play na lateral",
   
           /* Row 2 */
           row2Titulo: "Os números e o mercado",
@@ -70,20 +70,33 @@ export default{
           hobbiesTitulo: "Fora do computador",
 
           hobby1Titulo: "Livros",
-          hobby1Texto:  "Leio para entender melhor as pessoas e o mundo. [Cite um livro ou gênero que te marcou.]",
+          hobby1Texto:  "Ler é a minha forma de descobrir o mundo, a sua história e a de outros mundos. Livros como Duna, O Hobbit e os clássicos brasileiros sempre terão lugar na minha estante.",
 
           hobby2Titulo: "Vinhos e mixologia",
-          hobby2Texto:  "Gosto de entender o que existe por trás de um sabor: a técnica, a origem e o equilíbrio de cada ingrediente.",
+          hobby2Texto:  "Desde que o ser humano começou a fermentar, a bebida é espaço de convivência. Gosto de estudar os sabores e como eles se formam, para aproveitá-los da melhor maneira com meus amigos.",
 
           hobby3Titulo: "Restaurantes e viagens",
-          hobby3Texto:  "Conhecer um lugar passa por provar o que ele tem de próprio. Boa parte do que viajo é guiada pela comida.",
+          hobby3Texto:  "A história de todo lugar passa pela comida e pelo que ele construiu. É por isso que viajo: para conhecer a história dos lugares e, consequentemente, a sua comida.",
 
           hobby4Titulo: "Corrida e academia",
-          hobby4Texto:  "O treino é o meu espaço de disciplina e de desligar a cabeça. [Ajuste: distância que corre, objetivo etc.]",
+          hobby4Texto:  "Correr e treinar são o espaço em que consigo deixar a ansiedade e os problemas da vida de lado e esvaziar a cabeça.",
      
+     },
+
+     projetos: {
+          titulo:     "Projetos",
+          subtitulo:  "Alguns dos trabalhos em que apliquei o que aprendo, da modelagem de dados à interface.",
+          codigo:     "Código",
+          demo:       "Ver online",
+          carregando: "Carregando projetos...",
+          erro:       "Não foi possível carregar os projetos agora. Exibindo a versão salva.",
+          vazio:      "Nenhum projeto encontrado.",
+          todos:      "Todos",
+          categorias: { "Faculdade": "Faculdade", "Design": "Design", "Front": "Front-end", "Back": "Back-end", "Estudo de Caso": "Estudo de caso" },
      },
 
      auth: {
           titulo: "Login"
      }
+
 }

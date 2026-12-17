@@ -19,6 +19,12 @@ const hobbies = [
      
 ]
 
+const rows = [
+     { chave: 'row1', alinhamento: 'start' },
+     { chave: 'row2', alinhamento: 'end' },
+     { chave: 'row3', alinhamento: 'center' },
+]
+
 export default function Sobre(){
      const {t} = useLanguage()
 
@@ -40,41 +46,24 @@ export default function Sobre(){
                          <div className="text-wrapper">
                               <h1>{t.sobre.titulo}</h1>
                               <p> {t.sobre.hero} </p>
-                         </div>
+                            </div>
                     </div>
                     
                     <div className="row-container">
-                         <div className="row-1">
-                              <div className="text">
-                                   <h1>{t.sobre.row1Titulo}</h1>      
-                                   <p>{t.sobre.row1Text}</p>
-                              </div>
+                         {rows.map(({ chave, alinhamento }) => (
+                              <div className="sobre-row" key={chave}>
+                                   <div className="sobre-row-texto">
+                                        <h2>{t.sobre[`${chave}Titulo`]}</h2>
+                                        <p>{t.sobre[`${chave}Text`]}</p>
+                                   </div>
 
-                              <div className="container-images">
-                                   <img src={fotoComp}
-                                        className='img-coluna'/>
-                                   <img src={fotoComp}
-                                        className='img-coluna-centro'/>
-                                   <img src={fotoComp}
-                                        className='img-coluna'/>
+                                   <div className={`sobre-row-imagens alinha-${alinhamento}`}>
+                                        <img src={fotoComp} className="sobre-img" alt="" loading="lazy" />
+                                        <img src={fotoComp} className="sobre-img sobre-img-centro" alt="" loading="lazy" />
+                                        <img src={fotoComp} className="sobre-img" alt="" loading="lazy" />
+                                   </div>
                               </div>
-                         </div>
-
-                         <div className="row-1">
-                              <div className="text">
-                                   <h1>{t.sobre.row2Titulo}</h1>      
-                                   <p>{t.sobre.row2Text}</p>
-                              </div>
-
-                              <div className="container-images">
-                                   <img src={fotoComp}
-                                        className='img-coluna'/>
-                                   <img src={fotoComp}
-                                        className='img-coluna-centro'/>
-                                   <img src={fotoComp}
-                                        className='img-coluna'/>
-                              </div>
-                         </div>
+                         ))}
 
                          <div className="hobbies">
                               <h2>{t.sobre.hobbiesTitulo}</h2>

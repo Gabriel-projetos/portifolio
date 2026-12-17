@@ -2,6 +2,7 @@ import './auth.css'
 
 import Header            from '../../components/header/header'
 import axios             from 'axios'
+import PerlinFundo       from '../../components/animacoes/PerlinNoise/PerlinFundo'
 
 import { useLanguage }   from '../../context/LanguageContext'
 import { useState }      from 'react'
@@ -37,20 +38,27 @@ export default function Auth(){
 
      return(
           <>
-               <Header titulo={t.auth.titulo} />
-               <form className='form-style' onSubmit={efetuarLogin}>
-                    <input type='password'
-                           placeholder='Digite a senha'
-                           value={senha}
-                           onChange={(e) => setSenha(e.target.value)}/>
-                    <motion.button className='btn-login'
-                                   type='submit'
-                                   whileHover={{
-                                        backgroundColor: "#6a0dad",
-                                        color: "#ffc300"
-                                   }}>
-                         Entrar</motion.button>
-               </form>
+               <PerlinFundo tamanhoCelula={window.innerWidth < 768 ? 18 : 12} />
+
+               <div className="auth">
+                    <Header titulo={t.auth.titulo} />
+
+                    <form className='form-style' onSubmit={efetuarLogin}>
+                         <input type='password'
+                              placeholder='Digite a senha'
+                              value={senha}
+                              onChange={(e) => setSenha(e.target.value)}
+                              autoComplete='current-password' />
+                         <motion.button className='btn-login'
+                                        type='submit'
+                                        whileHover={{
+                                             backgroundColor: "#6a0dad",
+                                             color: "#ffc300"
+                                        }}>
+                              Entrar
+                         </motion.button>
+                    </form>
+               </div>
           </>
      )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import './perlinFundo.css'
 
 /* ===== Perlin noise 3D (implementação clássica de Ken Perlin) ===== */
@@ -52,12 +52,15 @@ const SEGMENTOS = [
      [[3, 1]], [[1, 2]], [[3, 2]], [],
 ]
 
-export default function PerlinFundo({
+// Fora do componente: mesma referência em todos os renders (evita refazer o efeito)
+const DOURADAS_PADRAO = [3, -5]
+
+function PerlinFundo({
      tamanhoCelula = 12,       // menor = linhas mais suaves, porém mais pesado
      escala        = 0.0012,   // menor = curvas mais largas e calmas
-     tempo         = 0.001,   // velocidade com que o relevo muda (bem lento)
+     tempo         = 0.0003,   // velocidade com que o relevo muda (bem lento)
      espacamento   = 0.07,     // distância entre curvas (maior = menos curvas)
-     douradas      = [3, -5],  // índices das curvas que serão douradas
+     douradas      = DOURADAS_PADRAO, // índices das curvas douradas
      opacidade     = 0.16,     // opacidade das curvas comuns
      fps           = 20,       // limite de quadros por segundo
 }) {
@@ -231,3 +234,6 @@ export default function PerlinFundo({
 
      return <canvas ref={canvasRef} className="perlin-fundo" aria-hidden="true" />
 }
+
+// memo: só re-renderiza se as props mudarem de verdade
+export default memo(PerlinFundo)

@@ -9,6 +9,7 @@ import Contato            from './pages/contato/contato';
 import Interno            from './pages/interno/interno';
 import Trabalhos          from './pages/trabalheComigo/trabalheComigo';
 import Sobre              from './pages/sobre/sobre';
+import Projetos           from './pages/projetos/projetos';
 
 import Auth from './pages/auth/auth';
 import ProtectedRoute from './components/protectedRoute';
@@ -30,6 +31,7 @@ function MainLayout() {
           <Route path='/auth' element={<Auth/>}/>
           <Route path='/sobre' element={<Sobre/>}/>
           <Route path='/contato' element={<Contato/>}/>
+          <Route path='/projetos' element={<Projetos/>}/>
 
           {/* --- Rotas Protegidas */}
           <Route element={<ProtectedRoute />}>

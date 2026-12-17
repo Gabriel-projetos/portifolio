@@ -46,6 +46,10 @@
      justify-content:         center;
 }
 
+.text-wrapper p {
+     font-size: 1.5rem;
+}
+
 .row-container{
      width:                   1280px;
      min-height:              300px;
@@ -57,44 +61,85 @@
 
 }
 
-.row-1{
+.sobre-row {
      display:                 flex;
      flex-direction:          column;
-     gap:                     50px;
+     gap:                     40px;
 }
 
-.container-images{
-     width:                   100%;
-     gap:                     20px;
-
+/* ===== Texto maior ===== */
+.sobre-row-texto {
      display:                 flex;
-     justify-content:         center;
-     align-items:             center;
-
+     flex-direction:          column;
+     gap:                     20px;
 }
 
-.img-coluna{
-     height:                  75vh;
-     width:                   auto;
+.sobre-row-texto h2 {
+     font-size:               clamp(2.2rem, 4vw, 3.5rem);
+     line-height:             1.1;
 }
 
-.img-coluna-centro{
-     height:                  70vh;
-     width:                   auto;
+.sobre-row-texto p {
+     font-size:               clamp(1.2rem, 1.6vw, 1.6rem);
+     line-height:             1.6;
+}
+
+/* ===== Imagens menores ===== */
+.sobre-row-imagens {
+     width:                   100%;
+     display:                 flex;
+     flex-direction:          column;
+     gap:                     20px;
+}
+
+.alinha-start  { align-items: flex-start; }
+.alinha-end    { align-items: flex-end; }
+.alinha-center { align-items: center; }
+
+.sobre-img {
+     width:                   38vw;
+     max-width:               100%;
+     height:                  auto;
+     border-radius:           12px;
+}
+
+.sobre-img-centro {
+     width:                   30vw;
+}
+
+.hobbies h2 {
+     font-size:               clamp(2.2rem, 4vw, 3.5rem);
+     line-height:             1.1;
+     margin-bottom:           40px;
 }
 
 .hobbies-grid {
      display:                 grid;
      grid-template-columns:   repeat(2, 1fr);
-     gap:                     40px;
+     gap:                     50px 60px;
 }
 
 .hobby {
      border-top:              2px solid var(--cor-texto);
-     padding-top:             20px;
+     padding-top:             24px;
      display:                 flex;
      flex-direction:          column;
-     gap:                     10px;
+     gap:                     14px;
+}
+
+.hobby svg {
+     width:                   40px;
+     height:                  40px;
+}
+
+.hobby h3 {
+     font-size:               clamp(1.6rem, 2.2vw, 2.2rem);
+     line-height:             1.1;
+}
+
+.hobby p {
+     font-size:               clamp(1.15rem, 1.5vw, 1.5rem);
+     line-height:             1.6;
 }
 
 @media (max-width: 768px) {
