@@ -12,12 +12,17 @@ import { projetosFallback }             from './dadosFallback'
 
 const API = import.meta.env.VITE_API_URL
 
-// Imagem da API: URL completa fica como está; nome de arquivo vira endereço do backend
+// URL completa e caminhos com "/" (arquivos da pasta public do front) ficam como estão;
+// nome de arquivo sem barra (ex.: static/der.png) vira endereço do backend
 const resolverImagem = (src) => {
      if (!src) return ''
-     if (/^(https?:|data:|blob:|\/)/.test(src)) return src.startsWith('/') ? `${API}${src}` : src
+     if (/^(https?:|data:|blob:|\/)/.test(src)) return src
      return `${API}/${src}`
 }
+
+// "Back,Front" -> ['Back', 'Front']
+const textoParaLista = (texto) =>
+     texto ? texto.split(',').map((c) => c.trim()).filter(Boolean) : []
 
 // Padroniza o formato da API (nome, desc, Image...) e o do fallback (nome_pt, desc_en...)
 const normalizar = (p, idioma, vindoDaApi) => ({
@@ -26,8 +31,9 @@ const normalizar = (p, idioma, vindoDaApi) => ({
      desc:        p.desc ?? (idioma === 'pt' ? p.desc_pt : p.desc_en),
      imagem:      vindoDaApi ? resolverImagem(p.Image ?? p.imagem) : (p.imagem ?? p.Image),
      ano:         p.ano,
-     categoria:   p.categorias ?? p.categoria ?? '',
-     tecnologias: p.tecnologias ?? (p.categorias ? [p.categorias] : []),
+     categorias:  textoParaLista(p.categorias ?? p.categoria ?? ''),
+     // API devolve objetos {id, nome, logo}; o fallback devolve strings
+     tecnologias: (p.tecnologias ?? []).map((t) => (typeof t === 'string' ? t : t.nome)),
      github:      p.github ?? null,
      demo:        p.demo ?? null,
      ordem:       p.ordem ?? 0,
@@ -71,13 +77,13 @@ export default function Projetos(){
      )
 
      const categorias = useMemo(
-          () => ['todos', ...new Set(projetos.map((p) => p.categoria).filter(Boolean))],
+          () => ['todos', ...new Set(projetos.flatMap((p) => p.categorias))],
           [projetos]
      )
 
      const visiveis = useMemo(
           () => projetos
-               .filter((p) => categoria === 'todos' || p.categoria === categoria)
+               .filter((p) => categoria === 'todos' || p.categorias.includes(categoria))
                .sort((a, b) => a.ordem - b.ordem || (b.ano ?? 0) - (a.ano ?? 0)),
           [projetos, categoria]
      )
@@ -89,7 +95,7 @@ export default function Projetos(){
           <PerlinFundo tamanhoCelula={window.innerWidth < 768 ? 18 : 12} />
 
           <div className="projetos">
-               <Header titulo={t.projetos.titulo} links={['menu', 'trabalheComigo', 'sobre']} />
+               <Header titulo={t.projetos.titulo} links={['menu', 'contato', 'sobre']} />
 
                <section className="projetos-intro">
                     <h1>{t.projetos.titulo}</h1>

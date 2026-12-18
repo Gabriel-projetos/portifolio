@@ -1,14 +1,33 @@
 from pydantic import BaseModel, ConfigDict
 
-class ProjetoOut(BaseModel):
-    id: int
+class TecnologiaCreate(BaseModel):
     nome: str
-    TecID: int | None = None
+    logo: str | None = None
+
+class TecnologiaOut(TecnologiaCreate):
+    id: int
+    model_config = ConfigDict(from_attributes=True)
+
+class ProjetoCreate(BaseModel):
+    nome: str
     Image: str | None = None
     ano: int | None = None
     categorias: str | None = None
     desc: str | None = None
+    github: str | None = None
+    demo: str | None = None
+    tecnologias: list[int] = []          # IDs das tecnologias marcadas
 
+class ProjetoOut(BaseModel):
+    id: int
+    nome: str
+    Image: str | None = None
+    ano: int | None = None
+    categorias: str | None = None
+    desc: str | None = None
+    github: str | None = None
+    demo: str | None = None
+    tecnologias: list[TecnologiaOut] = []
     model_config = ConfigDict(from_attributes=True)
 
 class LoginSchema(BaseModel):

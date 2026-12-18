@@ -6,13 +6,13 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 // == Imports Paginas ==========
 import Home               from './pages/home/home'
 import Contato            from './pages/contato/contato';
-import Interno            from './pages/interno/interno';
 import Trabalhos          from './pages/trabalheComigo/trabalheComigo';
 import Sobre              from './pages/sobre/sobre';
 import Projetos           from './pages/projetos/projetos';
 
-import Auth from './pages/auth/auth';
-import ProtectedRoute from './components/protectedRoute';
+import Auth               from './pages/auth/auth';
+import ProtectedRoute     from './components/protectedRoute';
+import Admin              from './pages/interno/admin';
 
 // Componente auxiliar para checar a rota atual e mudar a classe do main
 function MainLayout() {
@@ -35,7 +35,7 @@ function MainLayout() {
 
           {/* --- Rotas Protegidas */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/admin" element={<Interno/>} />
+            <Route path="/admin" element={<Admin/>} />
           </Route>
         </Routes>
       </div>
